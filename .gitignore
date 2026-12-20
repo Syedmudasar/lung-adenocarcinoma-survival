@@ -1,0 +1,22 @@
+# data and results stay out of the repository (public data, large files, patient-level outputs)
+data/
+outputs/
+logs/
+*.npy
+*.npz
+*.svs
+*.dcm
+*.tif
+*.tiff
+*.h5
+*.pkl
+*.csv.gz
+# secrets
+.hf_token
+*.token
+.env
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.pt

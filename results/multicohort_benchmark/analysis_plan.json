@@ -1,0 +1,14 @@
+{
+  "design": "Step 1 (additional analysis, plan written before running): published signatures vs our models on the 8 new cohorts.\n\nGene sets, each refit on GSE68465 only with the multi-cohort pipeline (clinical = age, sex, stage group,\nunpenalised; genes ridge, lambda by repeated 5x3 CV in 1/10/100/1000), frozen, applied once per cohort:\n  kratz   Kratz 2012: 11 target genes relative to 3 reference genes (ESD, TBP, YAP1)\n  oracle  ORACLE (Biswas 2019): the 20 genes named in the publications (ORACLE was developed in TCGA, so the\n          8 new cohorts are independent for it)\n  ours    the 869 model genes (frozen M2 of the multi-cohort validation)\n  modules the 5 Hallmark modules (frozen M3)\nMetrics per cohort: Harrell C of clinical + gene set; difference vs clinical, vs ours and vs modules\n(paired bootstrap 1,000); random-effects pooling over the 8 cohorts.\nRandom control: 500 random gene sets per size (10, 20, 869 genes; and random 5-module sets) through the same\npipeline (lambda fixed at the real set's); statistic = death-weighted mean C gain over clinical across the 8\ncohorts; the real set's percentile among random sets.",
+  "cohorts": [
+    "GSE72094",
+    "GSE31210",
+    "GSE41271",
+    "GSE13213",
+    "GSE37745",
+    "GSE26939",
+    "GSE30219",
+    "GSE14814"
+  ],
+  "n_random": 500
+}

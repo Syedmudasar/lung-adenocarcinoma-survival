@@ -1,0 +1,17 @@
+{
+  "design": "Step 5b: pre-specified multi-cohort validation (8 new independent cohorts, frozen models from GSE68465 only).\n\nThe plan below is written to outputs/multicohort/analysis_plan.json BEFORE any new-cohort outcome is used.\n\nDevelopment (GSE68465 only, n = 439): stage group I/II/III derived from pT/pN (AJCC 6th grouping, M0).\n  Clinical part (all models): age (standardised), female, stage II, stage III; ridge 1e-3 (effectively unpenalised).\n  M1 clinical            clinical only\n  M2 genes               clinical + the 869 model genes (ridge, lambda in 1/10/100/1000 by repeated 5x3 CV)\n  M3 modules             clinical + 5 single-sample modules (proliferation, IFN-gamma, EMT, hypoxia, cytolytic;\n                         ridge, lambda in 0.01/0.1/1/10)\n  M4 combined            clinical + modules (lambda fixed at M3's) + 869 genes (lambda tuned as M2)\n  Gene and module values are standardised with GSE68465 statistics (outcome-blind); every external cohort is\n  standardised within itself (genes; module scores), as in all earlier analyses. Missing genes are set to 0.\nValidation: GSE72094, GSE31210, GSE41271, GSE13213, GSE37745, GSE26939, GSE30219, GSE14814 (primary set);\n  TCGA-LUAD and GSE50081 reported as secondary (already used in earlier comparisons).\n  Excluded before analysis: GSE11969 (duplicate of GSE13213), GSE42127 (duplicate of GSE41271),\n  GSE29016 (survival coding unverifiable), GSE3141 (no clinical variables).\nMetrics: per cohort Harrell C of M1-M4; paired bootstrap (1,000) of C differences (M2-M1, M3-M1, M4-M1, M4-M2);\n  DerSimonian-Laird random-effects pooling of each difference across the primary cohorts (I^2 reported);\n  pooled HR per SD of the gene part and the module part adjusted for the clinical score; stage I subgroup\n  (pooled C differences among stage I patients); JBR.10 (GSE14814): HR per SD of the M2 risk score in each arm\n  and the risk x chemotherapy interaction (exploratory).\nSensitivity: GSE31210 without adjuvant/incomplete-resection cases; GSE37745 without adjuvant-treated cases.\nDecision rules (fixed now):\n  (1) genes add to stage if pooled C(M2) - C(M1) > 0 with 95% CI excluding 0;\n  (2) M4 replaces M2 as the main model only if pooled C(M4) - C(M2) > 0 with 95% CI excluding 0;\n  (3) M3 is called non-inferior to M2 if the 95% CI of pooled C(M3) - C(M2) lies above -0.01.",
+  "primary_cohorts": [
+    "GSE72094",
+    "GSE31210",
+    "GSE41271",
+    "GSE13213",
+    "GSE37745",
+    "GSE26939",
+    "GSE30219",
+    "GSE14814"
+  ],
+  "secondary_cohorts": [
+    "TCGA-LUAD",
+    "GSE50081"
+  ]
+}

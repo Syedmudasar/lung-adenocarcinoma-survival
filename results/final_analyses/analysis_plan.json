@@ -1,0 +1,5 @@
+{
+  "A_table1": "per cohort: n, deaths, age median (IQR), female n (%), pT and pN counts (%), median follow-up (reverse Kaplan-Meier) and median observed time; populations exactly as in the main analysis",
+  "B_all_genes": "ridge Cox with unpenalized clinical terms on all 1,321 GSE68465 genes; internal: seeds 100-109, 5 outer x 3 inner folds, lambda in {1,10,100,1000} or genes off (identical to Rank 1); final: lambda by repeated 5x3 CV seed 42, fitted once, frozen, applied once to GSE50081 adenocarcinoma (genes z-scored within cohort). Compared with the clinical-only and the 869-gene frozen models (Harrell C, paired bootstrap 1000). Labelled a sensitivity analysis; the main model does not change.",
+  "C_recalibration": "post hoc; frozen linear predictor kept; 5-fold stratified CV within each external cohort (seed 0): (i) Breslow baseline re-estimated on 4/5, applied to 1/5; (ii) calibration slope (Cox on lp) + Breslow baseline on 4/5, applied to 1/5. Reported: 36-month mean predicted vs KM observed risk, quintile observed/predicted, calibration slope of the out-of-fold predictions, IBS 6-36 m; for the clinical + genes and clinical-only frozen models."
+}

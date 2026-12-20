@@ -1,0 +1,26 @@
+# Conda environment used for the paper (versions actually used: requirements-lock.txt).
+name: hcaf_env
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - scikit-survival
+  - matplotlib
+  - pillow
+  - openslide
+  - pip
+  - pip:
+      - lifelines
+      - torch
+      - timm
+      - transformers
+      - huggingface_hub
+      - openslide-python
+      - idc-index
+      - s5cmd

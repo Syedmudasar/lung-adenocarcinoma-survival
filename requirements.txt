@@ -1,0 +1,15 @@
+numpy
+pandas
+scipy
+scikit-learn
+scikit-survival
+lifelines
+matplotlib
+pillow
+torch
+timm
+transformers
+huggingface_hub
+openslide-python
+idc-index
+s5cmd

@@ -1,0 +1,10 @@
+{
+  "cohort": "GSE50081",
+  "population": "histology == 'adenocarcinoma' exactly (other labels excluded)",
+  "endpoint": "overall survival; 'survival time' in years converted to months (x12); status dead = event",
+  "clinical": "age (years), female = sex 'F', pT = t-stage (1-3), pN = n-stage (0-1), M0 for all",
+  "genes": "same GPL96 probe-to-gene rules as build_gene_expression.py, restricted to the 2,000 model probes; median per gene; log2(x+1) only if the 99th percentile of values exceeds 100; z-score within cohort",
+  "model": "frozen Rank 1 model, no refitting; clinical-only comparator = frozen clinical-only model",
+  "primary_metric": "Harrell C difference (clin+genes minus clinical-only), paired bootstrap 1000",
+  "secondary": "Uno C (tau 36 m), td-AUC 12/36/60 m, IBS 6-36 m, calibration at 36 m, LRT and HR per SD of the gene score, KM by frozen GSE68465 tertile cutpoints"
+}

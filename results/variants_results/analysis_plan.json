@@ -1,0 +1,18 @@
+{
+  "variants": [
+    "clinical_cox",
+    "ridge_ref",
+    "ridge_fine",
+    "enet",
+    "gene_only",
+    "late_fusion",
+    "rsf",
+    "gbm_clinical",
+    "deepsurv"
+  ],
+  "internal": "10 seeds (100-109) x stratified 5-fold outer, 3-fold inner (seed+fold); same splits as Rank 1",
+  "final_models": "hyperparameters chosen by repeated 5x3 CV (seed 42) on all GSE68465, then fitted once and frozen",
+  "external": "TCGA-LUAD (stage IV excluded) and GSE50081 adenocarcinoma, each frozen model applied once",
+  "primary_metric": "Harrell C; secondary Uno C (tau 36 m)",
+  "decision_rule": "A variant replaces ridge_ref only if (a) its internal Harrell C beats ridge_ref in >= 8/10 seeds AND (b) its paired-bootstrap Harrell C difference vs ridge_ref is positive in BOTH external cohorts with the 95% CI excluding 0 in at least one. Otherwise ridge_ref stays the main model. All variants are reported."
+}

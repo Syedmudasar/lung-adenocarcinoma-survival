@@ -1,0 +1,43 @@
+{
+  "modules": {
+    "proliferation": {
+      "source": [
+        "HALLMARK_E2F_TARGETS",
+        "HALLMARK_G2M_CHECKPOINT"
+      ],
+      "genes_used": 300
+    },
+    "ifng_immune": {
+      "source": [
+        "HALLMARK_INTERFERON_GAMMA_RESPONSE"
+      ],
+      "genes_used": 174
+    },
+    "emt_stroma": {
+      "source": [
+        "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION"
+      ],
+      "genes_used": 190
+    },
+    "hypoxia": {
+      "source": [
+        "HALLMARK_HYPOXIA"
+      ],
+      "genes_used": 187
+    },
+    "cytolytic": {
+      "source": "Rooney et al. 2015",
+      "genes_used": 2
+    }
+  },
+  "hallmark_file": "data/genesets/h.all.v2023.2.Hs.symbols.gmt",
+  "scores": [
+    "cohort_z (primary)",
+    "single_sample"
+  ],
+  "model": "clinical unpenalized + module scores ridge (lambda in 0.01, 0.1, 1, 10 or modules off)",
+  "internal": "seeds 100-109, 5x3 nested CV (Rank 1 folds)",
+  "external": "frozen; TCGA-LUAD primary, GSE50081",
+  "random_control": "1000 random module sets, same sizes, lambda fixed",
+  "decision_rule": "preferred if internal mean C >= ours - 0.005, external C not significantly below ours in both cohorts, and beats >= 95% of random module sets in both external cohorts"
+}

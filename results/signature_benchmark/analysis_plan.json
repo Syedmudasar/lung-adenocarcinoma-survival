@@ -1,0 +1,13 @@
+{
+  "signatures": [
+    "kratz_refit",
+    "oracle_refit",
+    "oracle_published (if table present)",
+    "ips_published (if table present)"
+  ],
+  "development": "GSE68465 only (439 patients); refit weights and combined-model weights are fitted there and frozen",
+  "external": "TCGA-LUAD primary (stage IV excluded) and GSE50081 adenocarcinoma; each frozen score applied once; genes z-scored within each cohort, as for the main model",
+  "metrics": "Harrell C and Uno C (tau 36 m) of the signature alone and of clinical + signature; paired bootstrap (1,000) of the C difference vs clinical and vs our frozen model; HR per SD and LRT of the signature added to the clinical score; LRT of OUR gene score added to clinical + signature",
+  "random_control": "1000 random gene sets per signature size (and 869 for our model) from genes measured in all cohorts, same pipeline with lambda fixed at the real set's tuned value; percentile of the real set's external C among random sets",
+  "interpretation_rule": "A published signature is called better than our model in a cohort only if its clinical + signature C exceeds ours with the 95% bootstrap CI of the difference excluding 0."
+}
